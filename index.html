@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta id="metaDesc" name="description" content="Free Mac file shelf and Yoink alternative. Drag and drop files between apps with a screen-edge tray. 20-day free trial, one-time Pro upgrade, no subscription.">
+<meta name="keywords" content="mac file shelf, yoink alternative, dropover alternative, drag and drop files on mac, drag files between apps on mac, temporary file holder for mac, Mac文件暂存, Mac拖拽文件, Mac文件拖放工具, Yoink替代">
+<meta property="og:title" content="FileTray — Free Mac File Shelf | Yoink Alternative">
+<meta property="og:description" content="Drop files in. Switch apps. Drag them out. A kangaroo-pouch Mac file shelf for drag and drop between apps. Free 20-day trial, one-time Pro upgrade.">
+<meta property="og:url" content="https://hosting123.online/">
+<link rel="canonical" href="https://hosting123.online/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FileTray — Free Mac File Shelf | Yoink Alternative">
+<meta name="twitter:description" content="Drag and drop files between apps on Mac with a kangaroo-pouch tray at your screen edge. Free 20-day trial, one-time Pro upgrade, no subscription.">
+<meta property="og:image" content="https://hosting123.online/og-image.png">
+<meta name="twitter:image" content="https://hosting123.online/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7a67'/%3E%3Crect x='22' y='9' width='20' height='27' rx='3' fill='white'/%3E%3Cpath d='M13 33h38c0 13-8.5 21-19 21S13 46 13 33z' fill='%23f2762e'/%3E%3C/svg%3E">
+<title>FileTray — Free Mac File Shelf | Yoink Alternative</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "FileTray",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 13 or later",
+      "description": "A Mac file shelf and Yoink alternative: a kangaroo-pouch tray at the screen edge for drag and drop files between apps on Mac. Free download with a 20-day full trial; Pro is a one-time purchase that removes the wait. No subscription, no data collected.",
+      "downloadUrl": "https://apps.apple.com/us/app/filetray/id6835255712?mt=12",
+      "fileSize": "5.7 MB",
+      "featureList": [
+        "Multiple trays",
+        "Add from clipboard with a keyboard shortcut",
+        "Quick Look preview with Space",
+        "Pin files in the tray",
+        "Launch at login",
+        "8 languages"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What Mac do I need?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Any Mac running macOS 13 or later. The app is only 5.7 MB."}
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the 20-day trial?",
+          "acceptedAnswer": {"@type": "Answer", "text": "FileTray keeps working — you just wait about 3 seconds when you use it. A one-time Pro upgrade removes the wait for good. Nothing gets locked away."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is it a subscription?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. Pro is a single one-time purchase. Pay once, keep it."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does FileTray collect my data?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. FileTray runs locally on your Mac and collects no data. Your files stay on your machine."}
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I drag files to?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Into chats, browser upload boxes, folders — anywhere you'd normally drop a file. Stash first, switch apps, then drag out."}
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does it support?",
+          "acceptedAnswer": {"@type": "Answer", "text": "FileTray is available in 8 languages, and can optionally launch at login so it's always ready."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#eef7f3; --surface:#ffffff; --surface2:#e2f0e9; --ink:#0c2b26; --muted:#4c6a62;
+  --teal:#0e7a67; --teal-deep:#084f43; --teal-soft:#cdeadd; --orange:#f2762e; --orange-soft:#ffe3d1;
+  --line:#cfe3da; --shadow:0 24px 60px rgba(8,79,67,.16); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#071d19;--surface:#0d2c26;--surface2:#11362e;--ink:#eafff6;--muted:#a8c8bc;--teal:#2ec4a3;--teal-deep:#8fe6cd;--teal-soft:#17453a;--orange:#ff9a55;--orange-soft:#4a2c18;--line:#1d4a3f;--shadow:0 24px 60px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal-deep)} button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;margin-right:auto}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:var(--teal);display:grid;place-items:center;font-size:21px}
+.top nav{display:flex;gap:4px}
+.top nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:9px 10px;border-radius:9px}
+.top nav a:hover{color:var(--ink);background:var(--surface2)}
+.lang{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:6px 13px;border-radius:999px;min-height:36px}
+.lang button.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+@media(max-width:760px){.top nav{display:none}}
+.hero{padding:56px 0 34px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero{padding-top:36px}}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--orange-soft);color:var(--ink);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 16px}
+h1 .hl{color:var(--teal);box-shadow:inset 0 -.32em 0 var(--teal-soft)}
+h1 .or{color:var(--orange)}
+.lede{font-size:18px;color:var(--muted);max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;padding:14px 22px;border-radius:14px;border:1px solid transparent;min-height:52px}
+.btn-main{background:var(--ink);color:var(--bg)}
+.btn-main:hover{background:var(--teal-deep);color:#fff}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.micro{font-size:13.5px;color:var(--muted);margin-top:14px}
+.micro b{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.stats div b{display:block;font-size:20px;letter-spacing:-.02em}
+.stats div span{font-size:12.5px;color:var(--muted)}
+/* --- Mac mock --- */
+.mac{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.macbar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.dot{width:11px;height:11px;border-radius:50%}
+.macbar span{margin-left:8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.screen{position:relative;height:380px;background:linear-gradient(150deg,var(--teal-soft),var(--bg) 62%)}
+.win{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(8,79,67,.14);padding:14px}
+.win h4{margin:0 0 10px;font-size:12.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.win-finder{left:18px;top:22px;width:196px}
+.win-upload{left:18px;bottom:20px;width:246px}
+.file{display:flex;align-items:center;gap:9px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:7px 8px;border-radius:9px;font-size:13px;font-weight:600}
+.file:hover{background:var(--surface2)}
+.ficon{width:30px;height:36px;border-radius:5px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;flex:none}
+.pdf{background:#e0524d}.png{background:#2e9e6b}.zip{background:#7a6ff0}.doc{background:#2f7fd0}
+.uploadbox{border:2px dashed var(--teal);border-radius:12px;padding:16px 12px;text-align:center;font-size:13.5px;font-weight:700;color:var(--teal-deep);background:color-mix(in srgb,var(--teal-soft) 45%,transparent)}
+.uploadbox small{display:block;font-weight:500;color:var(--muted);margin-top:3px}
+.tray{position:absolute;right:0;top:52px;width:158px;background:var(--surface);border:1px solid var(--line);border-right:0;border-radius:18px 0 0 18px;box-shadow:-14px 18px 36px rgba(8,79,67,.20);padding:14px 12px 12px}
+.tray-tab{position:absolute;left:-46px;top:26px;width:46px;height:86px;background:var(--orange);border-radius:14px 0 0 14px;display:grid;place-items:center;font-size:27px;box-shadow:-8px 10px 22px rgba(242,118,46,.35)}
+.tray h4{margin:0 0 4px;font-size:13px}
+.tray p{margin:0 0 10px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.tray .file{background:var(--surface2);margin-bottom:7px;padding:6px 7px;font-size:12px}
+.tray .add{border:1.5px dashed var(--line);border-radius:9px;text-align:center;font-size:11.5px;color:var(--muted);padding:7px}
+.flyer{position:absolute;left:120px;top:96px;z-index:5;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:7px 11px 7px 7px;font-size:12.5px;font-weight:700;box-shadow:0 14px 30px rgba(8,79,67,.25);animation:fly 5.2s ease-in-out infinite}
+@keyframes fly{
+ 0%,12%{transform:translate(0,0) rotate(-2deg);opacity:1}
+ 38%,52%{transform:translate(150px,-14px) rotate(2deg) scale(.94);opacity:1}
+ 58%{transform:translate(168px,-6px) scale(.8);opacity:0}
+ 66%{transform:translate(150px,118px) scale(.9);opacity:0}
+ 78%,92%{transform:translate(6px,150px) rotate(-1deg);opacity:1}
+ 100%{transform:translate(0,0);opacity:1}
+}
+@media(max-width:480px){.screen{height:360px}.win-finder{width:168px}.win-upload{width:208px}.tray{width:138px}.flyer{left:74px}}
+@media(prefers-reduced-motion:reduce){.flyer{animation:none}html{scroll-behavior:auto}}
+section{padding:52px 0 8px}
+h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.03em;line-height:1.15;margin:0 0 10px}
+.sub{color:var(--muted);max-width:42em;margin:0 0 28px;font-size:16.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step .num{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:16px}
+.step:nth-child(2) .num{background:var(--orange)}
+.step h3{margin:0 0 7px;font-size:18px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step .demo{margin-top:16px;background:var(--surface2);border-radius:12px;padding:12px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.arrow{color:var(--orange);font-weight:900}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:880px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.feats{grid-template-columns:1fr}}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.feat .ic{font-size:26px;margin-bottom:12px}
+.feat h3{margin:0 0 6px;font-size:16.5px}
+.feat p{margin:0;color:var(--muted);font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.price{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+.price.pro{border:2px solid var(--teal)}
+.badge{position:absolute;top:-13px;right:20px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px}
+.price h3{margin:0;font-size:17px}
+.amount{font-size:42px;font-weight:800;letter-spacing:-.03em;margin:10px 0 2px}
+.amount small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}
+.price ul{margin:16px 0 22px;padding:0;list-style:none}
+.price li{padding:6px 0 6px 28px;position:relative;font-size:15px}
+.price li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:900}
+.price .btn{width:100%;justify-content:center}
+.compare{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.crow{display:grid;grid-template-columns:1fr 2fr;gap:14px;padding:17px 22px;border-bottom:1px solid var(--line);align-items:center}
+.crow:last-child{border-bottom:0}
+.crow.head{background:var(--surface2);font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.crow.me{background:color-mix(in srgb,var(--teal-soft) 42%,transparent)}
+.crow b{font-size:16px}.crow .n{color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:640px){.crow{grid-template-columns:1fr;gap:4px}.crow.head{display:none}}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.faq{grid-template-columns:1fr}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
+summary{font-weight:700;font-size:15.5px;padding:14px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--orange);font-size:22px;font-weight:800;flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.final{margin:60px 0 0;background:var(--teal-deep);color:#eafff6;border-radius:28px;padding:48px 30px;text-align:center;position:relative;overflow:hidden}
+@media(prefers-color-scheme:dark){.final{background:#0d3a31}}
+.final .kang{font-size:56px;line-height:1}
+.final h2{color:#fff;margin-top:14px}
+.final p{color:#bfe6d8;max-width:34em;margin:0 auto 26px}
+.final .btn-main{background:var(--orange);color:#fff}
+.final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+footer{padding:44px 0 54px;color:var(--muted);font-size:14px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+footer h4{color:var(--ink);margin:0 0 10px;font-size:14px}
+footer a{display:block;padding:5px 0;color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--teal-deep)}
+.legal{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap topin">
+  <div class="brand"><span class="mark" aria-hidden="true">🦘</span>FileTray</div>
+  <nav>
+    <a href="#how" data-en="How it works" data-zh="怎么用">How it works</a>
+    <a href="#features" data-en="Features" data-zh="功能">Features</a>
+    <a href="#trial" data-en="Free trial" data-zh="免费试用">Free trial</a>
+    <a href="#compare" data-en="Compare" data-zh="对比">Compare</a>
+    <a href="#faq" data-en="FAQ" data-zh="常见问题">FAQ</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="btnEn" class="on" onclick="setLang('en')">EN</button>
+    <button id="btnZh" onclick="setLang('zh')">中文</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- HERO -->
+<div class="hero"><div class="hero-grid">
+  <div>
+    <span class="pill"><i></i><span data-en="Free Mac file shelf · Yoink &amp; Dropover alternative" data-zh="Mac文件暂存 · Yoink替代">Free Mac file shelf · Yoink &amp; Dropover alternative</span></span>
+    <h1 data-en="Drop files in.<br>Switch apps.<br><span class='or'>Drag them out.</span>" data-zh="文件先塞进袋子，<br>切好窗口，<br><span class='or'>再拖出来。</span>">Drop files in.<br>Switch apps.<br><span class="or">Drag them out.</span></h1>
+    <p class="lede" data-en="FileTray is a Mac file shelf — a little kangaroo pouch at the edge of your screen that makes it easy to drag and drop files on Mac between apps and windows. Stash files in the tray, switch to a chat, browser upload, or folder, then drag them straight in — no more arranging two windows side by side." data-zh="FileTray 是 Mac文件拖放工具：挂在屏幕边缘的袋鼠小口袋，Mac拖拽文件时先暂存进托盘，再切到聊天窗口、浏览器上传框或文件夹，直接拖进去——不用再把两个窗口并排摆好。">FileTray is a Mac file shelf — a little kangaroo pouch at the edge of your screen that makes it easy to drag and drop files on Mac between apps and windows. Stash files in the tray, switch to a chat, browser upload, or folder, then drag them straight in — no more arranging two windows side by side.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="https://apps.apple.com/us/app/filetray/id6835255712?mt=12" target="_blank" rel="noopener"> <span data-en="Download on the Mac App Store" data-zh="在 Mac App Store 下载">Download on the Mac App Store</span></a>
+    </div>
+    <p class="micro" data-en="<b>Free download</b> with a 20-day full trial · Pro is a one-time upgrade · No subscription" data-zh="<b>免费下载</b>，20 天完整试用 · Pro 一次性升级 · 无订阅"><b>Free download</b> with a 20-day full trial · Pro is a one-time upgrade · No subscription</p>
+    <div class="stats">
+      <div><b>5.7 MB</b><span data-en="tiny download" data-zh="安装包大小">tiny download</span></div>
+      <div><b>macOS 13+</b><span data-en="system required" data-zh="系统要求">system required</span></div>
+      <div><b>8</b><span data-en="languages" data-zh="种语言">languages</span></div>
+      <div><b data-en="No data" data-zh="零收集">No data</b><span data-en="collected, runs locally" data-zh="本地运行，不收集数据">collected, runs locally</span></div>
+    </div>
+  </div>
+
+  <div class="mac" aria-label="Illustration of FileTray: files dragged from Finder into a side tray, then out into a browser upload box">
+    <div class="macbar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span data-en="Your Mac desktop" data-zh="你的 Mac 桌面">Your Mac desktop</span></div>
+    <div class="screen">
+      <div class="win win-finder">
+        <h4>Finder</h4>
+        <div class="file"><span class="ficon pdf">PDF</span>report.pdf</div>
+        <div class="file"><span class="ficon png">PNG</span>screen.png</div>
+        <div class="file"><span class="ficon zip">ZIP</span>assets.zip</div>
+      </div>
+      <div class="win win-upload">
+        <h4 data-en="Browser upload" data-zh="浏览器上传">Browser upload</h4>
+        <div class="uploadbox"><span data-en="Drop files here" data-zh="把文件拖到这里">Drop files here</span><small data-en="or into a chat, email, or folder" data-zh="也可以拖进聊天、邮件或文件夹">or into a chat, email, or folder</small></div>
+      </div>
+      <div class="flyer"><span class="ficon pdf">PDF</span>report.pdf</div>
+      <div class="tray">
+        <div class="tray-tab" aria-hidden="true">🦘</div>
+        <h4>FileTray</h4>
+        <p data-en="Your pouch at the screen edge" data-zh="屏幕边缘的小口袋">Your pouch at the screen edge</p>
+        <div class="file"><span class="ficon pdf">PDF</span>report.pdf</div>
+        <div class="file"><span class="ficon png">PNG</span>screen.png</div>
+        <div class="add" data-en="+ drop more files" data-zh="+ 继续拖入文件">+ drop more files</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- HOW -->
+<section id="how">
+  <h2 data-en="How it works" data-zh="怎么用">How it works</h2>
+  <p class="sub" data-en="Dragging files between windows on Mac usually means shrinking them until both fit. FileTray is a temporary file holder for Mac — it gives the file somewhere to wait while you switch." data-zh="在 Mac 上跨窗口拖文件，通常得先把两个窗口缩到能并排。FileTray 给文件一个临时等候的地方，你慢慢切窗口就行。">Dragging files between windows on Mac usually means shrinking them until both fit. FileTray is a temporary file holder for Mac — it gives the file somewhere to wait while you switch.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div>
+      <h3 data-en="Drop it in the pouch" data-zh="拖进袋鼠袋">Drop it in the pouch</h3>
+      <p data-en="Drag files from Finder — or anywhere — onto the kangaroo tab at your screen edge. They wait in the tray." data-zh="把文件从访达或任何地方，拖到屏幕边缘的袋鼠标签上，文件就暂存在托盘里。">Drag files from Finder — or anywhere — onto the kangaroo tab at your screen edge. They wait in the tray.</p>
+      <div class="demo">📄 report.pdf <span class="arrow">→</span> 🦘 FileTray</div>
+    </div>
+    <div class="step"><div class="num">2</div>
+      <h3 data-en="Switch apps, take your time" data-zh="从容切换应用">Switch apps, take your time</h3>
+      <p data-en="Open the chat, upload page, or folder you actually need. Gather files from several places into multiple trays if you like." data-zh="打开你要用的聊天、上传页面或文件夹。还可以把不同来源的文件分别收进多个托盘。">Open the chat, upload page, or folder you actually need. Gather files from several places into multiple trays if you like.</p>
+      <div class="demo">Finder <span class="arrow">→</span> <span data-en="Chat / Browser / Folder" data-zh="聊天 / 浏览器 / 文件夹">Chat / Browser / Folder</span></div>
+    </div>
+    <div class="step"><div class="num">3</div>
+      <h3 data-en="Drag it out" data-zh="再拖出来">Drag it out</h3>
+      <p data-en="Pull the file from the tray straight into the upload box, message window, or folder. Done — no window juggling." data-zh="从托盘里把文件直接拖进上传框、聊天窗口或文件夹。搞定，不用再折腾窗口。">Pull the file from the tray straight into the upload box, message window, or folder. Done — no window juggling.</p>
+      <div class="demo">🦘 FileTray <span class="arrow">→</span> <span data-en="Upload box ✓" data-zh="上传框 ✓">Upload box ✓</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <h2 data-en="Small app, exactly the job" data-zh="小而专，只做这一件事">Small app, exactly the job</h2>
+  <p class="sub" data-en="5.7 MB, runs locally on macOS 13 or later, and collects no data. Everything below is in the free trial." data-zh="只有 5.7 MB，在 macOS 13 及以上本地运行，不收集任何数据。以下功能试用期全部可用。">5.7 MB, runs locally on macOS 13 or later, and collects no data. Everything below is in the free trial.</p>
+  <div class="feats">
+    <div class="feat"><div class="ic">🦘</div><h3 data-en="Kangaroo-pouch tray" data-zh="袋鼠袋托盘">Kangaroo-pouch tray</h3><p data-en="A friendly tab at the screen edge, always one drag away — and out of the way when you don't need it." data-zh="屏幕边缘的袋鼠标签，随手一拖就能用，不用时也不挡事。">A friendly tab at the screen edge, always one drag away — and out of the way when you don't need it.</p></div>
+    <div class="feat"><div class="ic">🗂️</div><h3 data-en="Multiple trays" data-zh="多个托盘">Multiple trays</h3><p data-en="Keep separate piles for separate tasks instead of one mixed heap of files." data-zh="不同任务分开暂存，不用把所有文件堆成一团。">Keep separate piles for separate tasks instead of one mixed heap of files.</p></div>
+    <div class="feat"><div class="ic">⌨️</div><h3 data-en="Add from clipboard" data-zh="快捷键添加剪贴板">Add from clipboard</h3><p data-en="A keyboard shortcut drops whatever you just copied straight into the tray." data-zh="一个快捷键，就能把刚复制的内容直接放进托盘。">A keyboard shortcut drops whatever you just copied straight into the tray.</p></div>
+    <div class="feat"><div class="ic">👀</div><h3 data-en="Quick Look preview" data-zh="空格快速预览">Quick Look preview</h3><p data-en="Select a file in the tray and press Space to preview it, just like in Finder." data-zh="选中托盘里的文件按空格预览，和访达里一样顺手。">Select a file in the tray and press Space to preview it, just like in Finder.</p></div>
+    <div class="feat"><div class="ic">📌</div><h3 data-en="Pin what matters" data-zh="置顶常用文件">Pin what matters</h3><p data-en="Pin files you reach for again and again so they stay put in the tray." data-zh="把反复要用的文件置顶，稳稳留在托盘里。">Pin files you reach for again and again so they stay put in the tray.</p></div>
+    <div class="feat"><div class="ic">🌍</div><h3 data-en="8 languages, launch at login" data-zh="8 种语言，可开机启动">8 languages, launch at login</h3><p data-en="Speaks your language, and can start with your Mac so the pouch is always there." data-zh="支持 8 种语言，还可设置开机自动启动，口袋随时都在。">Speaks your language, and can start with your Mac so the pouch is always there.</p></div>
+  </div>
+</section>
+
+<!-- FREE TRIAL -->
+<section id="trial">
+  <h2 data-en="Free to try, honest after that" data-zh="先免费试用，之后也实在">Free to try, honest after that</h2>
+  <p class="sub" data-en="Try everything free for 20 days. After that FileTray keeps working — there's just a short wait — unless you unlock Pro once. No subscription, ever." data-zh="20 天内全部功能免费试用。试用结束后也能继续用，只是要等几秒；买断 Pro 就免等待。永远没有订阅。">Try everything free for 20 days. After that FileTray keeps working — there's just a short wait — unless you unlock Pro once. No subscription, ever.</p>
+  <div class="two">
+    <div class="price">
+      <h3 data-en="Free" data-zh="免费版">Free</h3>
+      <div class="amount" data-en="Free <small>· 20-day full trial</small>" data-zh="免费 <small>· 20 天完整试用</small>">Free <small>· 20-day full trial</small></div>
+      <ul>
+        <li data-en="Every feature, unlocked for 20 days" data-zh="20 天内全部功能解锁">Every feature, unlocked for 20 days</li>
+        <li data-en="After the trial it still works, with a ~3-second wait" data-zh="试用后仍可使用，只是约等 3 秒">After the trial it still works, with a ~3-second wait</li>
+        <li data-en="No account, no data collected" data-zh="无需账号，不收集数据">No account, no data collected</li>
+      </ul>
+      <a class="btn btn-ghost" href="https://apps.apple.com/us/app/filetray/id6835255712?mt=12" target="_blank" rel="noopener" data-en="Download free" data-zh="免费下载">Download free</a>
+    </div>
+    <div class="price pro">
+      <span class="badge" data-en="ONE-TIME" data-zh="一次买断">ONE-TIME</span>
+      <h3>FileTray Pro</h3>
+      <div class="amount" data-en="One-time <small>upgrade · no subscription</small>" data-zh="一次买断 <small>· 无订阅</small>">One-time <small>upgrade · no subscription</small></div>
+      <ul>
+        <li data-en="Removes the wait, permanently" data-zh="永久免除等待">Removes the wait, permanently</li>
+        <li data-en="Pay once — no subscription, no renewals" data-zh="付一次钱，没有订阅和续费">Pay once — no subscription, no renewals</li>
+        <li data-en="All features: multiple trays, pinning, clipboard shortcut, Quick Look" data-zh="全部功能：多托盘、置顶、剪贴板快捷键、快速预览">All features: multiple trays, pinning, clipboard shortcut, Quick Look</li>
+      </ul>
+      <a class="btn btn-main" href="https://apps.apple.com/us/app/filetray/id6835255712?mt=12" target="_blank" rel="noopener" data-en="Get FileTray on the App Store" data-zh="去 App Store 获取 FileTray">Get FileTray on the App Store</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare">
+  <h2 data-en="A Yoink &amp; Dropover alternative" data-zh="Yoink替代：和同类应用比一比">A Yoink &amp; Dropover alternative</h2>
+  <p class="sub" data-en="File shelves are a well-loved category — Yoink, Dropover, and Dropzone all do this job. FileTray keeps it focused: a pouch at your screen edge, with a free trial first." data-zh="文件暂存架是个成熟品类，Yoink、Dropover、Dropzone 都在做。FileTray 更专注：屏幕边缘一个小口袋，还能先免费试用。">File shelves are a well-loved category — Yoink, Dropover, and Dropzone all do this job. FileTray keeps it focused: a pouch at your screen edge, with a free trial first.</p>
+  <div class="compare">
+    <div class="crow head"><span data-en="App" data-zh="应用">App</span><span data-en="What to know" data-zh="说明">What to know</span></div>
+    <div class="crow me">
+      <span><b>🦘 FileTray</b></span>
+      <span class="n" data-en="Free download · 20-day full trial · keeps working after, with a short wait · one-time Pro upgrade removes the wait" data-zh="免费下载 · 20 天完整试用 · 试用后仍可用（需短暂等待）· Pro 一次性升级免等待">Free download · 20-day full trial · keeps working after, with a short wait · one-time Pro upgrade removes the wait</span>
+    </div>
+    <div class="crow">
+      <span><b>Yoink</b></span>
+      <span class="n" data-en="The classic Mac file shelf" data-zh="经典的 Mac 文件暂存架">The classic Mac file shelf</span>
+    </div>
+    <div class="crow">
+      <span><b>Dropover</b></span>
+      <span class="n" data-en="Free tier + Pro upgrade" data-zh="免费版 + Pro 升级">Free tier + Pro upgrade</span>
+    </div>
+    <div class="crow">
+      <span><b>Dropzone 5</b></span>
+      <span class="n" data-en="Broader automation toolkit beyond a file shelf" data-zh="不止文件暂存，功能更宽的自动化工具">Broader automation toolkit beyond a file shelf</span>
+    </div>
+  </div>
+  <p class="note" data-en="Features and terms may change; check each app's store page for the latest details." data-zh="各应用的功能与条款可能变动，请以其商店页面为准。">Features and terms may change; check each app's store page for the latest details.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 data-en="Questions" data-zh="常见问题">Questions</h2>
+  <p class="sub" data-en="Anything else? Email us — a human reads it." data-zh="还有疑问？发邮件给我们，真人回复。">Anything else? Email us — a human reads it.</p>
+  <div class="faq">
+    <details><summary data-en="What Mac do I need?" data-zh="需要什么配置？">What Mac do I need?</summary>
+      <p data-en="Any Mac running macOS 13 or later. The app is only 5.7 MB." data-zh="运行 macOS 13 或更高版本的 Mac 即可。应用只有 5.7 MB。">Any Mac running macOS 13 or later. The app is only 5.7 MB.</p></details>
+    <details><summary data-en="What happens after the 20-day trial?" data-zh="20 天试用结束后会怎样？">What happens after the 20-day trial?</summary>
+      <p data-en="FileTray keeps working — you just wait about 3 seconds when you use it. A one-time Pro upgrade removes the wait for good. Nothing gets locked away." data-zh="FileTray 还能继续用，只是使用时约等 3 秒。一次性升级 Pro 即可永久免等待，功能不会被锁。">FileTray keeps working — you just wait about 3 seconds when you use it. A one-time Pro upgrade removes the wait for good. Nothing gets locked away.</p></details>
+    <details><summary data-en="Is it a subscription?" data-zh="是订阅制吗？">Is it a subscription?</summary>
+      <p data-en="No. Pro is a single one-time purchase. Pay once, keep it." data-zh="不是。Pro 是一次性买断，付一次，一直用。">No. Pro is a single one-time purchase. Pay once, keep it.</p></details>
+    <details><summary data-en="Does FileTray collect my data?" data-zh="FileTray 会收集我的数据吗？">Does FileTray collect my data?</summary>
+      <p data-en="No. FileTray runs locally on your Mac and collects no data. Your files stay on your machine." data-zh="不会。FileTray 在你的 Mac 本地运行，不收集任何数据，文件始终留在你的电脑上。">No. FileTray runs locally on your Mac and collects no data. Your files stay on your machine.</p></details>
+    <details><summary data-en="Where can I drag files to?" data-zh="文件可以拖到哪里？">Where can I drag files to?</summary>
+      <p data-en="Into chats, browser upload boxes, folders — anywhere you'd normally drop a file. Stash first, switch apps, then drag out." data-zh="聊天窗口、浏览器上传框、文件夹——任何能放文件的地方都可以。先暂存，切应用，再拖出来。">Into chats, browser upload boxes, folders — anywhere you'd normally drop a file. Stash first, switch apps, then drag out.</p></details>
+    <details><summary data-en="Which languages does it support?" data-zh="支持哪些语言？">Which languages does it support?</summary>
+      <p data-en="FileTray is available in 8 languages, and can optionally launch at login so it's always ready." data-zh="FileTray 支持 8 种语言，还可设置开机自动启动，随时待命。">FileTray is available in 8 languages, and can optionally launch at login so it's always ready.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<div class="final">
+  <div class="kang" aria-hidden="true">🦘</div>
+  <h2 data-en="Give your files a pouch." data-zh="给文件一个口袋。">Give your files a pouch.</h2>
+  <p data-en="Free for 20 days with everything unlocked. After that, a one-time Pro upgrade — or keep using it free with a short wait." data-zh="20 天免费试用，全部功能解锁。之后可一次性升级 Pro，或继续免费使用（需短暂等待）。">Free for 20 days with everything unlocked. After that, a one-time Pro upgrade — or keep using it free with a short wait.</p>
+  <div class="cta" style="justify-content:center">
+    <a class="btn btn-main" href="https://apps.apple.com/us/app/filetray/id6835255712?mt=12" target="_blank" rel="noopener" data-en="Download on the Mac App Store" data-zh="在 Mac App Store 下载">Download on the Mac App Store</a>
+  </div>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <div class="brand" style="margin-bottom:10px"><span class="mark" aria-hidden="true">🦘</span>FileTray</div>
+      <p style="margin:0;max-width:30em" data-en="A kangaroo-pouch file shelf for macOS. Drop files in, switch apps, drag them out." data-zh="macOS 上的袋鼠袋文件暂存架。文件先暂存，切好窗口，再拖出来。">A kangaroo-pouch file shelf for macOS. Drop files in, switch apps, drag them out.</p>
+    </div>
+    <div>
+      <h4 data-en="Download" data-zh="下载">Download</h4>
+      <a href="https://apps.apple.com/us/app/filetray/id6835255712?mt=12" target="_blank" rel="noopener">Mac App Store</a>
+      <a href="#trial" data-en="Free trial" data-zh="免费试用">Free trial</a>
+      <a href="#faq" data-en="FAQ" data-zh="常见问题">FAQ</a>
+    </div>
+    <div>
+      <h4 data-en="Support &amp; privacy" data-zh="支持与隐私">Support &amp; privacy</h4>
+      <a href="mailto:support@blurpage.online">support@blurpage.online</a>
+      <p style="margin:6px 0 0" data-en="Privacy: FileTray runs locally on your Mac and collects no data." data-zh="隐私：FileTray 在你的 Mac 本地运行，不收集任何数据。">Privacy: FileTray runs locally on your Mac and collects no data.</p>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© 2026 FileTray</span>
+    <span data-en="Mac and macOS are trademarks of Apple Inc. Yoink, Dropover, and Dropzone belong to their respective owners." data-zh="Mac 与 macOS 是 Apple Inc. 的商标。Yoink、Dropover、Dropzone 归各自所有者所有。">Mac and macOS are trademarks of Apple Inc. Yoink, Dropover, and Dropzone belong to their respective owners.</span>
+  </div>
+</div></footer>
+
+<script>
+function setLang(l){
+  document.documentElement.lang = l==='zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    el.innerHTML = l==='zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+  });
+  document.getElementById('btnEn').classList.toggle('on', l==='en');
+  document.getElementById('btnZh').classList.toggle('on', l==='zh');
+  document.title = l==='zh' ? 'FileTray — Mac文件暂存拖放工具 | Yoink替代' : 'FileTray — Free Mac File Shelf | Yoink Alternative';
+  document.getElementById('metaDesc').setAttribute('content', l==='zh'
+    ? 'FileTray 是 Mac文件暂存拖放工具，Yoink替代之选。文件先暂存到屏幕边缘托盘，切好窗口再拖进聊天、上传框或文件夹。20天免费试用，Pro 一次性升级，无订阅。'
+    : 'Free Mac file shelf and Yoink alternative. Drag and drop files between apps with a screen-edge tray. 20-day free trial, one-time Pro upgrade, no subscription.');
+}
+// Default to English on first load, regardless of browser language.
+// Chinese is only shown when the visitor clicks the 中文 toggle.
+setLang('en');
+</script>
+</body>
+</html>
