@@ -54,6 +54,6 @@ footer a{display:block;padding:5px 0;color:var(--muted);text-decoration:none}foo
 </div></footer>
 <script>
 // App Store links: send visitors to their own storefront (regionless links redirect to iPhone Today in CN).
-(function(){var zh=(navigator.language||'').toLowerCase().indexOf('zh')===0;if(!zh){document.querySelectorAll('a[href*="apps.apple.com/cn/"]').forEach(function(a){a.href=a.href.replace('apps.apple.com/cn/','apps.apple.com/us/');});}})();
+(function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}var cn=tz==='Asia/Shanghai'||tz==='Asia/Chongqing'||tz==='Asia/Urumqi'||tz==='Asia/Harbin';if(!cn){document.querySelectorAll('a[href*="apps.apple.com/cn/"]').forEach(function(a){a.href=a.href.replace('apps.apple.com/cn/','apps.apple.com/us/');});}})();
 </script>
 </body></html>
